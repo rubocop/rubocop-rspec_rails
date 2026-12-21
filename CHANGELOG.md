@@ -3,6 +3,10 @@
 ## Master (Unreleased)
 
 - Add new `RSpecRails/HardcodedAbsentRecordId` cop. ([@corsonknowles])
+
+## 2.34.0 (2026-12-22)
+
+- Add a cop that makes `Timecop` illegal, in favour of `ActiveSupport::Testing::TimeHelpers`. ([@sambostock])
 - Fix `RSpecRails/FileFixture` to detect more forms of hardcoded paths under `spec/fixtures`: a single string, a subdirectory, interpolation, `+` concatenation, chained `join` or `/` calls, and `Rails.root` with `/`, `+`, `File.join` or string interpolation. ([@pjg])
 - Fix a false positive for `RSpecRails/FileFixture` when configuring `file_fixture_path`. ([@pjg])
 
@@ -118,6 +122,7 @@
 [@pirj]: https://github.com/pirj
 [@pjg]: https://github.com/pjg
 [@r7kamura]: https://github.com/r7kamura
+[@sambostock]: https://github.com/sambostock
 [@splattael]: https://github.com/splattael
 [@taketo1113]: https://github.com/taketo1113
 [@tmaier]: https://github.com/tmaier
