@@ -358,6 +358,28 @@ RSpec.describe RuboCop::Cop::RSpecRails::MinitestAssertions do
       RUBY
     end
 
+    it 'registers an offense when using `assert_include`' do
+      expect_offense(<<~RUBY)
+        assert_include(a, b)
+        ^^^^^^^^^^^^^^^^^^^^ Use `expect(a).to include(b)`.
+      RUBY
+
+      expect_correction(<<~RUBY)
+        expect(a).to include(b)
+      RUBY
+    end
+
+    it 'registers an offense when using `assert_not_include`' do
+      expect_offense(<<~RUBY)
+        assert_not_include a, b
+        ^^^^^^^^^^^^^^^^^^^^^^^ Use `expect(a).not_to include(b)`.
+      RUBY
+
+      expect_correction(<<~RUBY)
+        expect(a).not_to include(b)
+      RUBY
+    end
+
     it 'does not register an offense when using `expect(a).to include(b)`' do
       expect_no_offenses(<<~RUBY)
         expect(a).to include(b)
@@ -539,6 +561,28 @@ RSpec.describe RuboCop::Cop::RSpecRails::MinitestAssertions do
       expect_offense(<<~RUBY)
         refute_match /xyz/, b
         ^^^^^^^^^^^^^^^^^^^^^ Use `expect(b).not_to match(/xyz/)`.
+      RUBY
+
+      expect_correction(<<~RUBY)
+        expect(b).not_to match(/xyz/)
+      RUBY
+    end
+
+    it 'registers an offense when using `assert_no_match`' do
+      expect_offense(<<~RUBY)
+        assert_no_match /xyz/, b
+        ^^^^^^^^^^^^^^^^^^^^^^^^ Use `expect(b).not_to match(/xyz/)`.
+      RUBY
+
+      expect_correction(<<~RUBY)
+        expect(b).not_to match(/xyz/)
+      RUBY
+    end
+
+    it 'registers an offense when using `assert_not_match`' do
+      expect_offense(<<~RUBY)
+        assert_not_match /xyz/, b
+        ^^^^^^^^^^^^^^^^^^^^^^^^^ Use `expect(b).not_to match(/xyz/)`.
       RUBY
 
       expect_correction(<<~RUBY)
