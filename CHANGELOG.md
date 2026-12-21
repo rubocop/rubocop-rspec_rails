@@ -2,6 +2,9 @@
 
 ## Master (Unreleased)
 
+## 2.34.0 (2026-12-22)
+
+- Add a cop that makes `Timecop` illegal, in favour of `ActiveSupport::Testing::TimeHelpers`. ([@sambostock])
 - Fix `RSpecRails/FileFixture` to detect more forms of hardcoded paths under `spec/fixtures`: a single string, a subdirectory, interpolation, `+` concatenation, chained `join` or `/` calls, and `Rails.root` with `/`, `+`, `File.join` or string interpolation. ([@pjg])
 - Fix a false positive for `RSpecRails/FileFixture` when configuring `file_fixture_path`. ([@pjg])
 
@@ -33,7 +36,6 @@
 - Handle unknown HTTP status codes for `RSpecRails/HttpStatus` cop. ([@viralpraxis])
 - Fix a false negative for `RSpecRails/TravelAround` cop when passed as a proc to a travel method. ([@ydah])
 - Make RuboCop RSpecRails work as a RuboCop plugin. ([@bquorning])
-- Add a cop that makes `Timecop` illegal, in favour of `ActiveSupport::Testing::TimeHelpers`. ([@sambostock])
 
 ## 2.30.0 (2024-06-12)
 
