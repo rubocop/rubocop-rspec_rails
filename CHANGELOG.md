@@ -3,6 +3,7 @@
 ## Master (Unreleased)
 
 - Add new `RSpecRails/HardcodedAbsentRecordId` cop. ([@corsonknowles])
+- Add support for `assert_no_match`, `assert_not_match`, `assert_include`, and `assert_not_include` assertions in `RSpecRails/MinitestAssertions`. ([@pirj])
 
 ## 2.34.0 (2026-12-22)
 

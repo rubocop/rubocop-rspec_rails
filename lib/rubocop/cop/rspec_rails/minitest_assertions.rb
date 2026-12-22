@@ -77,7 +77,7 @@ module RuboCop
           end
 
           def negated?(node)
-            node.method_name.start_with?('assert_not_', 'refute_')
+            node.method_name.start_with?('assert_no_', 'assert_not_', 'refute_')
           end
 
           def assertion
@@ -125,7 +125,9 @@ module RuboCop
 
         # :nodoc:
         class IncludesAssertion < BasicAssertion
-          match_assertions :assert_includes,
+          match_assertions :assert_include,
+                           :assert_includes,
+                           :assert_not_include,
                            :assert_not_includes,
                            :refute_includes,
                            captures: '$_ $_ $_?'
@@ -196,6 +198,8 @@ module RuboCop
         # :nodoc:
         class MatchAssertion < BasicAssertion
           match_assertions :assert_match,
+                           :assert_no_match,
+                           :assert_not_match,
                            :refute_match,
                            captures: '$_ $_ $_?'
 
