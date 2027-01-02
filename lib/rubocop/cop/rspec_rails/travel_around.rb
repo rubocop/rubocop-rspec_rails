@@ -94,10 +94,7 @@ module RuboCop
 
           add_offense(node) do |corrector|
             corrector.replace(node, node.body.source)
-            corrector.insert_before(
-              around_node,
-              "before { #{travel_node.source} }\n\n#{indent(around_node)}"
-            )
+            insert_before_hook(corrector, around_node, travel_node.source)
           end
         end
 
@@ -108,11 +105,17 @@ module RuboCop
 
           add_offense(node) do |corrector|
             corrector.replace(node, "#{lvar.name}.run")
-            corrector.insert_before(
-              around_node,
-              "before { #{node.method_name} }\n\n#{indent(around_node)}"
-            )
+            insert_before_hook(corrector, around_node, node.method_name)
           end
+        end
+
+        def insert_before_hook(corrector, around_node, travel_source)
+          receiver = around_node.receiver
+          before = receiver ? "#{receiver.source}.before" : 'before'
+          corrector.insert_before(
+            around_node,
+            "#{before} { #{travel_source} }\n\n#{indent(around_node)}"
+          )
         end
 
         # @param node [RuboCop::AST::BlockNode]
