@@ -3,7 +3,7 @@
 ## Master (Unreleased)
 
 - Add support for `assert_no_match`, `assert_not_match`, `assert_include`, and `assert_not_include` assertions in `RSpecRails/MinitestAssertions`. ([@pirj])
-- Fix `RSpecRails/TravelAround` autocorrection to keep the receiver of `around`, such as `config.around`. ([@yuuki4135])
+- Fix broken autocorrection of `config.around` in `RSpecRails/TravelAround` by skipping autocorrection when `around` has a receiver. ([@yuuki4135])
 
 ## 2.34.0 (2026-12-22)
 

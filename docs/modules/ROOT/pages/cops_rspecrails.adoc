@@ -760,6 +760,10 @@ See https://rspec.info/features/7-1/rspec-rails/directory-structure/
 Autocorrection can change execution order: `around` starts before
 all `before` hooks, while `before` runs in normal hook order.
 
+`around` with a receiver, such as `config.around`, is not
+autocorrected, because that hook can also run in groups where
+nothing calls `travel_back`.
+
 [#examples-rspecrailstravelaround]
 === Examples
 

@@ -336,7 +336,7 @@ RSpec.describe RuboCop::Cop::RSpecRails::TravelAround do
   end
 
   context 'with `freeze_time` in `config.around`' do
-    it 'registers offense and keeps the receiver' do
+    it 'registers offense without autocorrection' do
       expect_offense(<<~RUBY)
         RSpec.configure do |config|
           config.around do |example|
@@ -348,20 +348,12 @@ RSpec.describe RuboCop::Cop::RSpecRails::TravelAround do
         end
       RUBY
 
-      expect_correction(<<~RUBY)
-        RSpec.configure do |config|
-          config.before { freeze_time }
-
-          config.around do |example|
-            example.run
-          end
-        end
-      RUBY
+      expect_no_corrections
     end
   end
 
   context 'with `freeze_time` with `&example` in `config.around`' do
-    it 'registers offense and keeps the receiver' do
+    it 'registers offense without autocorrection' do
       expect_offense(<<~RUBY)
         RSpec.configure do |config|
           config.around { |example| freeze_time(&example) }
@@ -369,13 +361,7 @@ RSpec.describe RuboCop::Cop::RSpecRails::TravelAround do
         end
       RUBY
 
-      expect_correction(<<~RUBY)
-        RSpec.configure do |config|
-          config.before { freeze_time }
-
-          config.around { |example| example.run }
-        end
-      RUBY
+      expect_no_corrections
     end
   end
 end
