@@ -334,4 +334,34 @@ RSpec.describe RuboCop::Cop::RSpecRails::TravelAround do
       RUBY
     end
   end
+
+  context 'with `freeze_time` in `config.around`' do
+    it 'registers offense without autocorrection' do
+      expect_offense(<<~RUBY)
+        RSpec.configure do |config|
+          config.around do |example|
+            freeze_time do
+            ^^^^^^^^^^^^^^ Prefer to travel in `before` rather than `around`.
+              example.run
+            end
+          end
+        end
+      RUBY
+
+      expect_no_corrections
+    end
+  end
+
+  context 'with `freeze_time` with `&example` in `config.around`' do
+    it 'registers offense without autocorrection' do
+      expect_offense(<<~RUBY)
+        RSpec.configure do |config|
+          config.around { |example| freeze_time(&example) }
+                                    ^^^^^^^^^^^^^^^^^^^^^ Prefer to travel in `before` rather than `around`.
+        end
+      RUBY
+
+      expect_no_corrections
+    end
+  end
 end

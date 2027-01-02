@@ -24,6 +24,10 @@ module RuboCop
       #   Autocorrection can change execution order: `around` starts before
       #   all `before` hooks, while `before` runs in normal hook order.
       #
+      #   `around` with a receiver, such as `config.around`, is not
+      #   autocorrected, because that hook can also run in groups where
+      #   nothing calls `travel_back`.
+      #
       # @example
       #   # bad
       #   around do |example|
@@ -93,11 +97,10 @@ module RuboCop
           return unless matching_run_receiver?(node.body, around_node)
 
           add_offense(node) do |corrector|
+            next if around_node.receiver
+
             corrector.replace(node, node.body.source)
-            corrector.insert_before(
-              around_node,
-              "before { #{travel_node.source} }\n\n#{indent(around_node)}"
-            )
+            insert_before_hook(corrector, around_node, travel_node.source)
           end
         end
 
@@ -107,12 +110,18 @@ module RuboCop
           return unless lvar.name == around_argument_name(around_node)
 
           add_offense(node) do |corrector|
+            next if around_node.receiver
+
             corrector.replace(node, "#{lvar.name}.run")
-            corrector.insert_before(
-              around_node,
-              "before { #{node.method_name} }\n\n#{indent(around_node)}"
-            )
+            insert_before_hook(corrector, around_node, node.method_name)
           end
+        end
+
+        def insert_before_hook(corrector, around_node, travel_source)
+          corrector.insert_before(
+            around_node,
+            "before { #{travel_source} }\n\n#{indent(around_node)}"
+          )
         end
 
         # @param node [RuboCop::AST::BlockNode]
